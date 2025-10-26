@@ -1,0 +1,15 @@
+module.exports = (sequelize, DataTypes) => {
+  const ServiceOrderFinalization = sequelize.define('ServiceOrderFinalization', {
+    serviceOrderId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    servicoRealizado: DataTypes.BOOLEAN,
+    trocaPecas: DataTypes.BOOLEAN,
+    motivoNaoAtendimento: DataTypes.STRING,
+  }, {});
+  ServiceOrderFinalization.associate = (models) => {
+    ServiceOrderFinalization.belongsTo(models.ServiceOrder, { foreignKey: 'serviceOrderId' });
+  };
+  return ServiceOrderFinalization;
+};
